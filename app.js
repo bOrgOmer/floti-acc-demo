@@ -6,6 +6,7 @@ fetch('data/coupons.json')
     const body = document.querySelector('#coupons tbody');
     for (const c of coupons) {
       const tr = document.createElement('tr');
+      if (c.status === 'active') tr.classList.add('is-active');
       tr.innerHTML = `<td><a href="details.html?id=${c.id}">${c.id}</a></td><td>${c.code}</td><td>${c.discount}%</td><td>${c.status}</td>`;
       body.appendChild(tr);
     }
