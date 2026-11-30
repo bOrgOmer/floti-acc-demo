@@ -10,4 +10,5 @@ fetch('data/coupons.json')
       tr.innerHTML = `<td><a href="details.html?id=${c.id}">${c.id}</a></td><td>${c.code}</td><td>${c.discount}%</td><td>${c.status}</td>`;
       body.appendChild(tr);
     }
+    document.querySelector('#active-count').textContent = `Active coupons: ${coupons.filter((c) => c.status === 'active').length}`;
   });
