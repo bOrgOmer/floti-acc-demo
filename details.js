@@ -6,5 +6,6 @@ fetch('data/coupons.json')
     const c = coupons.find((x) => String(x.id) === id);
     const dl = document.getElementById('details');
     if (!c) { dl.textContent = 'Coupon not found'; return; }
+    document.getElementById('discount-badge').textContent = `${c.discount}% OFF`;
     dl.innerHTML = `<dt>ID</dt><dd>${c.id}</dd><dt>Code</dt><dd>${c.code}</dd><dt>Discount</dt><dd>${c.discount}%</dd><dt>Status</dt><dd>${c.status}</dd>`;
   });
