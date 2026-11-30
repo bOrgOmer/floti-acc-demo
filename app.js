@@ -2,7 +2,7 @@
 fetch('data/coupons.json')
   .then((r) => r.json())
   .then((coupons) => {
-    document.querySelector('#coupon-count').textContent = `${coupons.length - 1} coupons`;
+    document.querySelector('#coupon-count').textContent = `${coupons.length} coupons`;
     const body = document.querySelector('#coupons tbody');
     for (const c of coupons) {
       const tr = document.createElement('tr');
