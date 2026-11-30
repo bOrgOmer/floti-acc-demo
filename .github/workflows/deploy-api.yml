@@ -1,0 +1,14 @@
+name: deploy-api
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check syntax
+        run: node --check api/server.js
+      - name: Deploy marker
+        run: echo "api deployed at ${GITHUB_SHA}"
