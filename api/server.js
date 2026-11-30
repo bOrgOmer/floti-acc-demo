@@ -29,7 +29,7 @@ const server = http.createServer(async (req, res) => {
   if (parts.length === 1 && req.method === 'POST') {
     const body = await readBody(req);
     if (!body || typeof body.code !== 'string') return send(res, 400, { error: 'code required' });
-    const coupon = { id: nextId++, code: body.code, discount: Number(body.discount || 0), status: body.status || 'active' };
+    const coupon = { id: nextId++, code: body.code, discount: Number(body.discount || 0), status: body.status || 'active', createdAt: new Date().toISOString() };
     coupons.set(coupon.id, coupon);
     return send(res, 201, coupon);
   }
